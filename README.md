@@ -2,9 +2,9 @@
 
 Several AI models look at your project description like a business analyst. They check each other's work without knowing who wrote what, and a chairman model writes one report: where they agree, where they do not, what to build first, and what to ask before you pay a developer.
 
-Inspired by Andrej Karpathy's [LLM Council](https://github.com/karpathy/llm-council). We wrote our own code and added business analyst checks.
+Inspired by Andrej Karpathy's [LLM Council](https://github.com/karpathy/llm-council).
 
-**Full guide with screenshots:** [ARTICLE LINK]
+**Full guide with screenshots:** [exore.pro/ai-business-analyst-council](https://exore.pro/ai-business-analyst-council/)
 
 ## Quick start
 

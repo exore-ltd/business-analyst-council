@@ -8,7 +8,7 @@
  */
 window.BAC_CONFIG = {
   "links": {
-    "guide": "",
+    "guide": "https://exore.pro/ai-business-analyst-council/",
     "github": "https://github.com/exore-ltd/business-analyst-council",
     "prompts": "https://github.com/exore-ltd/business-analyst-council/blob/main/prompts/prompts.js",
     "keyHelp": "https://openrouter.ai/settings/keys"
