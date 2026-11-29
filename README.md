@@ -14,13 +14,7 @@ Inspired by Andrej Karpathy's [LLM Council](https://github.com/karpathy/llm-coun
 2. **Download this repository.** Click **Code**, then **Download ZIP**, and unzip it.
 3. **Open `index.html`.** Double-click it. The page opens in your browser. Describe your project, paste the key, choose **Free** or **Recommended**, and click **Run the council**.
 
-There is nothing to install and no server of ours. Your browser talks straight to OpenRouter with your key. The fonts are in this repository, and there are no analytics or third-party scripts.
-
-If double-clicking does not work in your browser, start a small local server in the unzipped folder (needs Python 3) and open http://localhost:8000:
-
-```bash
-python3 -m http.server 8000 --bind 127.0.0.1
-```
+Nothing to install. The page runs in your browser and sends your text only to OpenRouter, with your key. No tracking.
 
 ## Free or Recommended
 
@@ -52,7 +46,7 @@ Model answers are shown as plain text with simple formatting. Any HTML or script
 
 The prompts are in [`prompts/prompts.js`](prompts/prompts.js), and [`prompts/LOG.md`](prompts/LOG.md) records how they were tuned. You can change the instructions on the **Prompts** screen. Changed prompts are saved in this browser only, **Reset to default** brings back ours, and a report made with a changed prompt says "Custom prompt used". The model sets are in [`config.js`](config.js).
 
-For developers: `tools/council-cli.js` runs the same code from the command line (Node 20+). Put `OPENROUTER_API_KEY=...` in a `.env` file (it is git-ignored) and run `node tools/council-cli.js --set free --test 4`. The four made-up test descriptions are in `tests/`.
+For developers: `tools/council-cli.js` runs the same code from the command line (Node 20+). Put `OPENROUTER_API_KEY=...` in a `.env` file (it is git-ignored) and run `node tools/council-cli.js --set free --test 4`. The four made-up test descriptions are in `tests/`. If a browser blocks pages opened from a file, run `python3 -m http.server 8000 --bind 127.0.0.1` in the folder and open http://localhost:8000.
 
 ## License and support
 
