@@ -1,12 +1,12 @@
 /*
  * Business Analyst Council - page logic.
  * Model text is only put on the page through BAC.core.renderMarkdown (escapes everything first)
- * or textContent. The key lives in sessionStorage only and is never logged.
+ * or textContent. The key lives only in page memory (the input field): never stored, never logged.
  */
 (function () {
   'use strict';
   var CFG = window.BAC_CONFIG, CORE = window.BAC.core, DEFAULTS = window.BAC.PROMPTS;
-  var KEY_STORE = 'bac_key';
+  var KEY_STORE = 'bac_key'; // only used to clear a key stored by an earlier version
   var PROMPT_STORE = 'bac_prompt_';
   var STAGES = ['analyst', 'crosscheck', 'chairman'];
 
@@ -478,10 +478,11 @@
     $('description').addEventListener('input', function () { updateCounter(); renderCost(); });
     updateCounter();
 
-    try { $('apikey').value = sessionStorage.getItem(KEY_STORE) || ''; } catch (e) { /* storage off */ }
-    $('apikey').addEventListener('input', function () {
-      try { sessionStorage.setItem(KEY_STORE, $('apikey').value.trim()); } catch (e) { /* storage off */ }
-    });
+    // The key lives only in the input field (page memory). It is never stored, so a reload or a
+    // closed tab removes it, and no other page from the same origin can read it later.
+    // Remove a key that an earlier version kept in sessionStorage.
+    try { sessionStorage.removeItem(KEY_STORE); } catch (e) { /* storage off */ }
+    $('apikey').value = '';
 
     $('mode').addEventListener('click', function (e) {
       var m = e.target.dataset && e.target.dataset.mode;

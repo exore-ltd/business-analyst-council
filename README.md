@@ -28,7 +28,7 @@ You can use 3 to 6 models. With 4 models there are 9 AI calls: 4 analyses, 4 cro
 - Create a **separate key** just for the council.
 - Give it a **credit limit of $5** and a **short expiry date**. Never choose "No limit".
 - **Delete the key** when you are done.
-- The key stays only in this browser tab and is gone when you close the tab. It is sent only to OpenRouter and is never in the report or the downloaded file.
+- The key is kept only while the page is open. It is not saved anywhere: after you reload or close the page, paste it again. It is sent only to OpenRouter and is never in the report or the downloaded file.
 
 ## Your data
 
