@@ -1,0 +1,3 @@
+Now: orders come by email and are typed into the ERP. Production planning is in an Excel file that one planner keeps. Each shift leader writes output on a paper form; the planner types it into Excel at the end of the day. Management reports are built by the operations director every Monday from ERP exports and the Excel file. Numbers often do not match.
+What should change: see planned vs actual output every day without retyping.
+Wanted features: dashboard, shift output entry on a tablet, planning board, alerts when a line is behind, export to ERP, AI forecast.

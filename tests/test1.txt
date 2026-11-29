@@ -1,0 +1,3 @@
+Now: customers call the office. Office staff write the job in a Google Sheet, then copy it into a scheduling app. Technicians get the job in the app. After the job, the technician writes notes on paper. The office types the notes and the price into QuickBooks to send the invoice. Every Friday the owner asks the office manager for a report of jobs done and money in.
+What should change: one tool where the office creates the job, the technician closes it on the phone, and the invoice goes out by itself.
+Wanted features: customer list, job calendar, technician mobile app, photos of the job, invoice, customer portal, chat with customer, weekly report, ratings for technicians, inventory of parts.

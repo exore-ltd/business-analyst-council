@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src https://openrouter.ai; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Business Analyst Council by Exore</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="#" id="brand">
+    <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><circle cx="11" cy="13" r="7" fill="#5B3FD9" opacity=".85"/><circle cx="21" cy="13" r="7" fill="#8B74F0" opacity=".85"/><circle cx="16" cy="21" r="7" fill="#C9BDFB" opacity=".9"/></svg>
+    <span>Business Analyst Council</span>
+  </a>
+  <nav>
+    <a id="link-guide" target="_blank" rel="noopener noreferrer">Guide</a>
+    <a href="#" id="link-prompts">Prompts</a>
+    <a id="link-github" target="_blank" rel="noopener noreferrer">GitHub</a>
+  </nav>
+</header>
+
+<main>
+
+<!-- ============================== SETUP ============================== -->
+<section id="screen-setup" class="screen">
+  <div class="hero">
+    <h1>Different AI models look at your project like a business analyst. Then they check each other.</h1>
+    <p class="muted">Idea from Andrej Karpathy's LLM Council. Code written from scratch.</p>
+  </div>
+
+  <div id="setup-error" class="warn big" hidden></div>
+
+  <div class="card">
+    <div class="step-head"><span class="num">1</span><h2>Describe your project</h2></div>
+    <div class="warn">Describe the steps, not the data. No client names, prices, salaries or personal data. If you need an example, make one up. Your text is sent to several AI providers.</div>
+    <textarea id="description" rows="11" maxlength="6000" spellcheck="true"
+      placeholder="How does the work go now? Who does what, step by step? Where does it happen?&#10;What should change?&#10;List the features you want."></textarea>
+    <div class="row between">
+      <div class="examples"><span class="muted">Try an example:</span> <span id="examples"></span></div>
+      <span id="counter" class="muted small">0 / 6 000</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="step-head"><span class="num">2</span><h2>Your OpenRouter key</h2></div>
+    <input id="apikey" type="password" autocomplete="off" spellcheck="false" placeholder="sk-or-...">
+    <p class="muted small">The key stays in this browser tab and is gone when you close it. It is sent only to OpenRouter, never anywhere else, and it is not in the report. <a id="link-key" target="_blank" rel="noopener noreferrer">How to get a key</a></p>
+    <p class="muted small">Create a separate OpenRouter key for the council with a small credit limit (for example $5) and an expiry date. Delete it when you are done.</p>
+  </div>
+
+  <div class="card">
+    <div class="step-head"><span class="num">3</span><h2>Your council</h2></div>
+    <div id="models-error" class="warn" hidden></div>
+
+    <div class="row wrap gap">
+      <div class="seg" id="mode">
+        <button type="button" data-mode="free">Free</button>
+        <button type="button" data-mode="recommended">Recommended</button>
+      </div>
+      <div class="stepper">
+        <button type="button" id="count-minus" aria-label="Fewer models">−</button>
+        <span id="count">4</span><span class="muted">&nbsp;models</span>
+        <button type="button" id="count-plus" aria-label="More models">+</button>
+      </div>
+    </div>
+    <p class="muted small">3 to 6. More models find a little more, but cost and reading time grow fast. 4 is a good start.</p>
+    <div id="free-note" class="warn" hidden>Free models: some providers may use your text to train or improve their models. Another reason to describe steps, not data. Free models are also often busy; a model that does not answer is skipped.</div>
+
+    <div id="slots" class="slots"></div>
+    <div id="company-note"></div>
+
+    <div class="chair">
+      <label for="chairman"><strong>Chairman</strong></label>
+      <select id="chairman"></select>
+      <div id="chairman-info"></div>
+      <p class="muted small">The chairman sees the analyses without model names, so it does not favour its own.</p>
+    </div>
+
+    <div class="cost" id="cost"></div>
+  </div>
+
+  <div class="run">
+    <button type="button" id="run" class="primary">Run the council</button>
+    <p class="muted small" id="run-note"></p>
+  </div>
+</section>
+
+<!-- ============================ PROGRESS ============================= -->
+<section id="screen-progress" class="screen" hidden>
+  <h1>The council is working</h1>
+  <div class="stages" id="stages">
+    <div class="stage" data-stage="1"><div class="bar"></div><span>Each model on its own</span></div>
+    <div class="stage" data-stage="2"><div class="bar"></div><span>They check each other</span></div>
+    <div class="stage" data-stage="3"><div class="bar"></div><span>Chairman writes the report</span></div>
+  </div>
+  <div class="card">
+    <ul class="calls" id="calls"></ul>
+  </div>
+  <div class="stats" id="stats"></div>
+  <button type="button" id="stop" class="secondary">Stop and go back</button>
+  <p class="muted small">The report opens by itself when the chairman has finished. Please keep this tab open.</p>
+</section>
+
+<!-- ============================== REPORT ============================== -->
+<section id="screen-report" class="screen" hidden>
+  <div class="row between wrap gap report-head">
+    <h1>Council report</h1>
+    <div class="row gap">
+      <button type="button" id="copy" class="secondary">Copy</button>
+      <button type="button" id="download" class="secondary">Download .md</button>
+      <button type="button" id="new-run" class="primary">New run</button>
+    </div>
+  </div>
+  <div class="row between wrap gap meta">
+    <span id="report-meta" class="muted"></span>
+    <button type="button" id="toggle-desc" class="link">Your description</button>
+  </div>
+  <pre id="report-desc" class="desc" hidden></pre>
+  <div id="report-badges"></div>
+  <div id="report-missing"></div>
+  <div class="tabs" id="report-tabs" role="tablist"></div>
+  <div id="report-panel"></div>
+  <p class="closing">The council asks the questions. The decision about what you really need is still yours.</p>
+</section>
+
+<!-- ============================== PROMPTS ============================= -->
+<section id="screen-prompts" class="screen" hidden>
+  <div class="row between wrap gap">
+    <h1>Prompts <span class="muted small">(advanced)</span></h1>
+    <button type="button" id="prompts-back" class="secondary">Back</button>
+  </div>
+  <div class="tabs" id="prompt-tabs" role="tablist"></div>
+  <div class="prompt-layout">
+    <div>
+      <div class="row between wrap gap">
+        <h2 id="prompt-title"></h2>
+        <span id="prompt-badge" class="badge"></span>
+      </div>
+      <label class="muted small" for="prompt-text">Instructions (you can edit these)</label>
+      <textarea id="prompt-text" rows="22" spellcheck="false"></textarea>
+      <div class="row gap">
+        <button type="button" id="prompt-save" class="primary">Save in this browser</button>
+        <button type="button" id="prompt-reset" class="secondary">Reset to default</button>
+        <span id="prompt-saved" class="muted small"></span>
+      </div>
+      <h3>Answer format (fixed)</h3>
+      <p class="muted small">The next stage reads this part, so it cannot be changed here. It is added after the instructions.</p>
+      <pre id="prompt-format" class="locked"></pre>
+    </div>
+    <aside class="card side">
+      <h3>Safe to change</h3>
+      <ul id="prompt-safe"></ul>
+      <h3>Better to keep</h3>
+      <ul id="prompt-keep"></ul>
+      <p class="small"><a id="link-prompts-gh" target="_blank" rel="noopener noreferrer">The prompts and their tuning log on GitHub</a></p>
+    </aside>
+  </div>
+</section>
+
+</main>
+
+<script src="config.js"></script>
+<script src="prompts/prompts.js"></script>
+<script src="js/core.js"></script>
+<script src="js/ui.js"></script>
+</body>
+</html>

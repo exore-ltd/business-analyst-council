@@ -1,0 +1,3 @@
+Now: development uses one project tool, construction uses another, the interior design team uses spreadsheets. Budgets per project live in a finance spreadsheet that the CFO updates by hand from all three.
+What should change: one view of each project with budget, schedule and status across all three teams.
+Wanted features: project page, budget vs actual, schedule, document storage, approvals, investor view, mobile app, supplier portal.

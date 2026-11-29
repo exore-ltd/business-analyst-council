@@ -1,0 +1,3 @@
+Now: tenants send repair requests by email to our office manager, Maria Lopez (maria.lopez@example.com). She copies each request into a spreadsheet and calls a contractor. We pay contractors $65 per hour. When the job is done, the contractor sends a photo by text message and Maria closes the row. Tenants pay rent by bank transfer. That part works fine and should not change. Every month the owner of each building gets a PDF report of repairs, which Maria makes by hand.
+What should change: tenants send requests in one place, contractors see their jobs on the phone, and the monthly report builds itself.
+Wanted features: tenant request form, contractor mobile view, status updates for tenants, monthly report for building owners, rent payments, AI chatbot for tenants.

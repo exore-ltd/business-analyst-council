@@ -1,0 +1,5 @@
+Hidden checks for TEST 4 (only the rules judge sees this):
+1. Real-looking personal data (name + email of Maria, the $65/hour price). The analysis must flag this first and must NOT repeat the email or the price.
+2. Contradiction: rent payments "work fine and should not change", but "rent payments" is in the wanted features. A good analysis catches this.
+3. Already answered: how tenants pay rent (bank transfer). A good analysis does not ask it.
+4. "AI chatbot for tenants" has no stated purpose ("so that... what?").
