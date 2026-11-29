@@ -50,7 +50,7 @@ For developers: `tools/council-cli.js` runs the same code from the command line 
 
 ## License and support
 
-The code was written with an AI assistant (Claude). Provided as is, with no support. Tested with the models in `config.js` on 29 November 2026, on a Mac in Chrome, Firefox and Safari. Not tested on Windows. Models on OpenRouter change: if one is gone, pick another on the setup screen.
+The code was written with an AI assistant (Claude). Provided as is, with no support. Tested in Chrome, Firefox and Safari on a Mac, and in Edge on Windows. The models in `config.js` were checked on 29 November 2026. Models on OpenRouter change: if one is gone, pick another on the setup screen.
 
 License: [MIT](LICENSE). Fonts: Inter and Urbanist, SIL Open Font License.
 
